@@ -1,0 +1,691 @@
+app:
+  description: 基于 Dify 的多路雅思作文评分与纠错工作流，需配置模型及范文知识库。练习辅助评分，非官方成绩。
+  icon: '+1'
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 雅思评分
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.22@9cea96ffc7977f536c02999c80ff1283b1819aab9b6fa2fdf789d0c6c7d03715
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      - .MP4
+      - .MOV
+      - .MPEG
+      - .WEBM
+      allowed_file_types: []
+      allowed_file_upload_methods:
+      - remote_url
+      - local_file
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - remote_url
+        - local_file
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      config: {}
+      enabled: false
+      type: ''
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: start-source-1777350430211-target
+      source: start
+      sourceHandle: source
+      target: '1777350430211'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: knowledge-retrieval
+      id: 1777350430211-source-1777350454855-target
+      source: '1777350430211'
+      sourceHandle: source
+      target: '1777350454855'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1777350454855-source-1777365160318-target
+      source: '1777350454855'
+      sourceHandle: source
+      target: '1777365160318'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1777350454855-source-17776900439930-target
+      source: '1777350454855'
+      sourceHandle: source
+      target: '17776900439930'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1777350454855-source-17776900443920-target
+      source: '1777350454855'
+      sourceHandle: source
+      target: '17776900443920'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1777365160318-source-1777690305326-target
+      selected: false
+      source: '1777365160318'
+      sourceHandle: source
+      target: '1777690305326'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 17776900439930-source-1777690305326-target
+      source: '17776900439930'
+      sourceHandle: source
+      target: '1777690305326'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 17776900443920-source-1777690305326-target
+      selected: false
+      source: '17776900443920'
+      sourceHandle: source
+      target: '1777690305326'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1777690305326-source-1777690350740-target
+      selected: false
+      source: '1777690305326'
+      sourceHandle: source
+      target: '1777690350740'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: start-source-1777790406383-target
+      source: start
+      sourceHandle: source
+      target: '1777790406383'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1777790406383-source-1777790560371-target
+      selected: false
+      source: '1777790406383'
+      sourceHandle: source
+      target: '1777790560371'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1777690350740-source-1777790560371-target
+      selected: false
+      source: '1777690350740'
+      sourceHandle: source
+      target: '1777790560371'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1777790560371-source-1777690413220-target
+      source: '1777790560371'
+      sourceHandle: source
+      target: '1777690413220'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: START
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types: []
+          allowed_file_upload_methods: []
+          default: null
+          description: ''
+          hide: false
+          json_schema: null
+          label: prompt
+          max_length: null
+          options: []
+          required: true
+          type: text-input
+          variable: prompt
+        - allowed_file_extensions: []
+          allowed_file_types: []
+          allowed_file_upload_methods: []
+          default: null
+          description: ''
+          hide: false
+          json_schema: null
+          label: essay
+          max_length: null
+          options: []
+          required: true
+          type: text-input
+          variable: essay
+      height: 134
+      id: start
+      position:
+        x: 70.75885262819995
+        y: 332.78695849602883
+      positionAbsolute:
+        x: 70.75885262819995
+        y: 332.78695849602883
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - start
+          - prompt
+        model:
+          completion_params:
+            temperature: 0.3
+            top_p: 0.8
+          mode: chat
+          name: qwen3.8-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 43b6f10d-4f95-4daf-8940-436ba54302d6
+          role: system
+          text: '根据{{#start.prompt#}}判断该文章的主题，主题候选有Adolescent、Advertising、Aging、Animal、Animals、City、Crime、Culture、Education、environment、Family、Gender
+            Equality、Globalization、Government、Health、Media、Society、Technology、Tourism、Transport、Transportation、Work、Youth里挑选。只输出主题。输出格式为
+            topic: 主题'
+        selected: false
+        structured_output_enabled: false
+        title: 题材提取
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1777350430211'
+      position:
+        x: 362
+        y: 209
+      positionAbsolute:
+        x: 362
+        y: 209
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        dataset_ids: []
+        metadata_filtering_mode: disabled
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: doubao-embedding-vision
+              embedding_provider_name: langgenius/volcengine_maas/volcengine_maas
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1777350430211'
+        - text
+        retrieval_mode: multiple
+        selected: false
+        title: 范文
+        type: knowledge-retrieval
+      height: 89
+      id: '1777350454855'
+      position:
+        x: 707.6726556064582
+        y: 209
+      positionAbsolute:
+        x: 707.6726556064582
+        y: 209
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 维度参考评分 采用项目自定义权重
+        model:
+          completion_params:
+            temperature: 0.6
+          mode: chat
+          name: qwen3.8-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 8f7cdd92-4b91-4642-9af9-94a97a8d9053
+          role: system
+          text: "你是一名专业的雅思写作考官。\n评分要求：你需要严格参照评分标准，并以此为评分基准。\n请按照以下步骤进行评分：\n1. 分析考生作文在任务回应、连贯与衔接、词汇资源、语法多样性四个方面的表现；\n\
+            2. 结合范文水平进行对比判断；\n3. 根据加权公式计算总体分数：\nScore = 0.655 * task + 0.1075 * coherence + 0.11148* grammar + 0.1228\
+            \ * lexical\n---\n作文题目：{{#start.prompt#}}\n考生作文：{{#start.essay#}}\n---\n请完成以下任务：\n1. 给出 5 项分数（0–9 分，保留一位小数）：\n\
+            \   overall, task, coherence, lexical, grammar\n2. 给出 5 项中文评语（每条不超过100词，）：\n   overall_comment, task_comment,\
+            \ coherence_comment, lexical_comment, grammar_comment\n3. 最终结果必须严格按照 JSON 格式输出，不得包含任何额外文本：\n{\n  \"\
+            overall\": 0.0,\n  \"task\": 0.0,\n  \"coherence\": 0.0,\n  \"lexical\": 0.0,\n  \"grammar\": 0.0,\n\
+            \  \"overall_comment\": \"\",\n  \"task_comment\": \"\",\n  \"coherence_comment\": \"\",\n  \"lexical_comment\"\
+            : \"\",\n  \"grammar_comment\": \"\"\n}"
+        selected: false
+        title: 评分
+        type: llm
+        vision:
+          enabled: false
+      height: 115
+      id: '1777365160318'
+      position:
+        x: 1066
+        y: 25.689114708719558
+      positionAbsolute:
+        x: 1066
+        y: 25.689114708719558
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1777350454855'
+          - result
+        desc: 范文参考
+        isInIteration: false
+        isInLoop: false
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.8-max
+          provider: langgenius/tongyi/tongyi
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: 8f7cdd92-4b91-4642-9af9-94a97a8d9053
+          role: system
+          text: "你是一名专业的雅思写作考官。\n\n评分要求：请重点参考范文{{#context#}}，通过对比分析考生作文与范文在各评分维度上的差异来进行评分。\n\n请按照以下逻辑：\n1. 将考生作文与范文在四个维度逐一对比；\n\
+            2. 判断其水平更接近哪一档（高于、接近或低于范文）；\n3. 在此基础上给出分数；\n4. 使用加权公式计算总体分数：\nScore = 0.655 * task + 0.1075 * coherence\
+            \ + 0.11148* grammar + 0.1228 * lexical\n\n---\n作文题目：{{#start.prompt#}}\n考生作文：{{#start.essay#}}\n---\n\
+            \n请完成：\n1. 输出五个分数（0–9，一位小数）：\n   overall, task, coherence, lexical, grammar\n\n2. 输出五条中文评价（不超过100词），需体现对比分析：\n\
+            \   overall_comment, task_comment, coherence_comment, lexical_comment, grammar_comment\n\n3. 严格返回 JSON：\n\
+            \n{\n  \"overall\": 0.0,\n  \"task\": 0.0,\n  \"coherence\": 0.0,\n  \"lexical\": 0.0,\n  \"grammar\"\
+            : 0.0,\n  \"overall_comment\": \"\",\n  \"task_comment\": \"\",\n  \"coherence_comment\": \"\",\n  \"\
+            lexical_comment\": \"\",\n  \"grammar_comment\": \"\"\n}\n"
+        selected: false
+        title: 评分 2
+        type: llm
+        vision:
+          enabled: false
+      height: 115
+      id: '17776900439930'
+      position:
+        x: 1066
+        y: 209
+      positionAbsolute:
+        x: 1066
+        y: 209
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 保守型
+        isInIteration: false
+        isInLoop: false
+        model:
+          completion_params:
+            temperature: 0.8
+          mode: chat
+          name: qwen3.8-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 8f7cdd92-4b91-4642-9af9-94a97a8d9053
+          role: system
+          text: "你是一名经验丰富且评分标准严格的雅思写作考官。\n\n评分要求：采用偏审慎的评分策略，避免高估作文水平。\n\n请遵循：\n1. 优先识别作文中的问题与不足；\n2. 对语法错误、表达不准确、逻辑不清等情况进行严格评估；\n\
+            3. 只有在表现明显达到较高水平时，才给予高分；\n4. 使用加权公式计算总体分数：\nScore = 0.655 * task + 0.1075 * coherence + 0.11148* grammar\
+            \ + 0.1228 * lexical\n\n---\n作文题目：{{#start.prompt#}}\n考生作文：{{#start.essay#}}\n---\n\n请输出：\n1. 五个分数（0–9，一位小数）：\n\
+            \   overall, task, coherence, lexical, grammar\n\n2. 五条中文评价（不超过100词），重点指出不足：\n   overall_comment, task_comment,\
+            \ coherence_comment, lexical_comment, grammar_comment\n\n3. 仅返回 JSON：\n\n{\n  \"overall\": 0.0,\n  \"\
+            task\": 0.0,\n  \"coherence\": 0.0,\n  \"lexical\": 0.0,\n  \"grammar\": 0.0,\n  \"overall_comment\"\
+            : \"\",\n  \"task_comment\": \"\",\n  \"coherence_comment\": \"\",\n  \"lexical_comment\": \"\",\n \
+            \ \"grammar_comment\": \"\"\n}"
+        selected: false
+        title: 评分 3
+        type: llm
+        vision:
+          enabled: false
+      height: 115
+      id: '17776900443920'
+      position:
+        x: 1066
+        y: 379.86191098137937
+      positionAbsolute:
+        x: 1066
+        y: 379.86191098137937
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        template: "评分结果A：\r\n{{ text | tojson }}\r\n\r\n评分结果B：\r\n{{ text_1 | tojson }}\r\n\r\n评分结果C：\r\n{{ text_2\
+          \ | tojson }}"
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1777365160318'
+          - text
+          value_type: string
+          variable: text
+        - value_selector:
+          - '17776900439930'
+          - text
+          value_type: string
+          variable: text_1
+        - value_selector:
+          - '17776900443920'
+          - text
+          value_type: string
+          variable: text_2
+      height: 51
+      id: '1777690305326'
+      position:
+        x: 1413.8578645710288
+        y: 209
+      positionAbsolute:
+        x: 1413.8578645710288
+        y: 209
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: qwen3.8-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: bc9a93f6-e058-4f0f-af96-e21bbe3bd25c
+          role: system
+          text: '你是一名资深雅思写作评分专家。
+
+
+            以下是针对同一篇作文的三个评分结果（包含分数与评语）：{{#1777690305326.output#}}
+
+
+            请完成：
+
+            1. 分析每个评分的评语质量（是否具体、是否合理、是否贴合作文）；
+
+            2. 判断哪个评分最专业、最可信；
+
+            3. 选择该评分作为最终结果；
+
+            4. 可以微调分数（±0.5），但必须合理。
+
+
+            要求：
+
+            - 不得平均分数
+
+            - 必须基于评语内容判断
+
+            - 输出必须是标准JSON格式（与原格式完全一致）
+
+
+            请同时核对原始作文题目和正文：
+
+            题目：{{#start.prompt#}}
+
+            正文：{{#start.essay#}}
+
+            仅返回平铺 JSON，包含 overall、task、coherence、lexical、grammar 以及对应 comment 字段。不得增加“最终结果”包装层。'
+        selected: false
+        title: 裁判
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1777690350740'
+      position:
+        x: 1700.8128925938622
+        y: 209
+      positionAbsolute:
+        x: 1700.8128925938622
+        y: 209
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - '1777790560371'
+          - result
+          value_type: string
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 87
+      id: '1777690413220'
+      position:
+        x: 2265.599170064731
+        y: 521
+      positionAbsolute:
+        x: 2265.599170064731
+        y: 521
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.8-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 92451b32-e4b9-44d1-a211-12977ce85168
+          role: system
+          text: "你是一位专业的雅思写作批改老师。你将收到一篇学生的雅思作文{{#start.essay#}}，请从中找出全部错误，涵盖以下三类：\n- 语法错误（如时态、主谓一致、从句结构）\n- 词汇错误（如用词不当、搭配错误、重复）\n\
+            - 表达错误（如中式英语、逻辑不清、冗余表达）\n\n请严格按照以下JSON格式输出，不要输出任何其他内容：\n\n{\n  \"errors\": [\n    {\n      \"type\"\
+            : \"语法\",\n      \"original\": \"原文中的错误句子或片段（直接引用）\",\n      \"correction\": \"修改后的正确版本\",\n      \"\
+            explanation\": \"一句话说明错误原因及修改依据\"\n    }\n  ]\n}"
+        selected: false
+        title: 纠错
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1777790406383'
+      position:
+        x: 362
+        y: 515.8552356074483
+      positionAbsolute:
+        x: 362
+        y: 515.8552356074483
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "\"\"\"Merge validated scoring and correction JSON in the Dify code node.\"\"\"\nimport json\nimport\
+          \ math\nimport re\n\ndef _object(text: str, label: str) -> dict:\n    if not isinstance(text, str):\n\
+          \        raise ValueError(label + ' must be a JSON string')\n    text = text.strip()\n    if text.startswith('```'):\n\
+          \        match = re.fullmatch(r'```(?:json)?\\s*([\\s\\S]*?)\\s*```', text, re.IGNORECASE)\n        if\
+          \ not match:\n            raise ValueError(label + ' has an invalid code fence')\n        text = match.group(1)\n\
+          \    try:\n        value = json.loads(text)\n    except (json.JSONDecodeError, TypeError) as exc:\n  \
+          \      raise ValueError(label + ' is not valid JSON') from exc\n    if not isinstance(value, dict):\n\
+          \        raise ValueError(label + ' must be an object')\n    return value\n\ndef main(judge_output: str,\
+          \ error_output: str) -> dict:\n    judge = _object(judge_output, 'judge_output')\n    final = judge if\
+          \ 'overall' in judge else judge.get('最终结果')\n    if not isinstance(final, dict):\n        raise ValueError('judge_output\
+          \ is missing the scoring object')\n    for name in ('overall', 'task', 'coherence', 'lexical', 'grammar'):\n\
+          \        value = final.get(name)\n        if isinstance(value, bool) or not isinstance(value, (int, float)):\n\
+          \            raise ValueError('Missing or non-numeric score: ' + name)\n        if not math.isfinite(value)\
+          \ or not 0 <= value <= 9:\n            raise ValueError('Score outside 0–9: ' + name)\n    errors = _object(error_output,\
+          \ 'error_output')\n    error_list = errors.get('errors')\n    if not isinstance(error_list, list):\n \
+          \       raise ValueError('error_output.errors must be a list')\n    for item in error_list:\n        if\
+          \ not isinstance(item, dict) or not all(\n            isinstance(item.get(k), str)\n            for k\
+          \ in ('type', 'original', 'correction', 'explanation')\n        ):\n            raise ValueError('Invalid\
+          \ correction item')\n    for key in ('overall_comment', 'task_comment', 'coherence_comment',\n       \
+          \         'lexical_comment', 'grammar_comment'):\n        if key in final and not isinstance(final[key],\
+          \ str):\n            raise ValueError('Comment must be a string: ' + key)\n    result = {\n        'overall_band':\
+          \ final['overall'],\n        'band_scores': {\n            'task_achievement': final['task'],\n      \
+          \      'coherence_cohesion': final['coherence'],\n            'lexical_resource': final['lexical'],\n\
+          \            'grammatical_range': final['grammar'],\n        },\n        'feedback': final.get('overall_comment',\
+          \ ''),\n        'comments': {k: final.get(k + '_comment', '')\n                     for k in ('task',\
+          \ 'coherence', 'lexical', 'grammar')},\n        'errors': error_list,\n    }\n    return {'result': json.dumps(result,\
+          \ ensure_ascii=False, allow_nan=False)}\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1777690350740'
+          - text
+          value_type: string
+          variable: judge_output
+        - value_selector:
+          - '1777790406383'
+          - text
+          value_type: string
+          variable: error_output
+      height: 51
+      id: '1777790560371'
+      position:
+        x: 1947.4857050629678
+        y: 521
+      positionAbsolute:
+        x: 1947.4857050629678
+        y: 521
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -135.95644914642094
+      y: 59.87937375161914
+      zoom: 0.626654457899844
+  rag_pipeline_variables: []

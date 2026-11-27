@@ -1,0 +1,14 @@
+{
+  "source_sha256": "9dc132250c870ed8d37b84ba37411f3a32831659b3849c988a9e550e4b667eec",
+  "export_version": "0.6.0",
+  "nodes": 11,
+  "edges": 13,
+  "environment_variable_count": 0,
+  "knowledge_binding": "requires_reconfiguration",
+  "changes": [
+    "清除本地知识库标识；导入后重新选择范文知识库",
+    "裁判增加题目与作文上下文，并明确平铺输出格式",
+    "修复平铺 JSON 与嵌套 JSON 的兼容，并校验分数、纠错结构"
+  ],
+  "validation_scope": "offline structure and code only; no live LLM evaluation"
+}
